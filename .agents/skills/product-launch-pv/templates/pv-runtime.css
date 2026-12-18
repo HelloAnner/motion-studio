@@ -1,0 +1,1046 @@
+/* ==========================================================================
+   Product Launch PV v4 — Story-Arc Cinema × Inside-the-UI Camera Travel ×
+   Motivated Transitions × Full-Bleed Macro Keyboard × Visual Callback Wall.
+   True Heavy 900 NotoSansSC + JetBrainsMono, Zero Hardcoded Container Doors.
+   ========================================================================== */
+
+@font-face {
+  font-family: "PVSans";
+  src: url("./fonts/NotoSansSC-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "PVMono";
+  src: url("./fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+
+  /* Overridden dynamically by product-truth.json at runtime */
+  --pv-bg: #FAF9F6;
+  --pv-surface: #FFFFFF;
+  --pv-surface-2: #F4F5F8;
+  --pv-ink: #14161A;
+  --pv-muted: #64748B;
+  --pv-border: rgba(20, 22, 26, 0.06);
+  --pv-accent: #3F76FF;
+  --pv-accent-soft: #EBF2FF;
+  --pv-highlight: #F2FF6B;
+  --pv-success: #10B981;
+  --pv-danger: #EF4444;
+  --pv-dark-bg: #07090F;
+  --pv-electric-a: #2B62FF;
+  --pv-electric-b: #6366F1;
+  --pv-radius: 30px;
+
+  --pv-font-sans: "PVSans", sans-serif;
+  --pv-font-mono: "PVMono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: var(--stage-w);
+  height: var(--stage-h);
+  overflow: hidden;
+  background: var(--pv-bg);
+  font-family: var(--pv-font-sans);
+  color: var(--pv-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#stage-root {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  overflow: hidden;
+  background: var(--pv-bg);
+}
+
+#scenes-mount {
+  position: absolute;
+  inset: 0;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.pv-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, clip-path, filter;
+}
+
+/* ==========================================================================
+   High-Key Warm Studio Backgrounds + Contrasting Aesthetic Islands (v4)
+   ========================================================================== */
+.bg-ivory {
+  background:
+    radial-gradient(ellipse 980px 680px at 18% 15%, rgba(255, 237, 213, 0.52), transparent 68%),
+    radial-gradient(ellipse 900px 640px at 85% 85%, rgba(219, 234, 254, 0.45), transparent 68%),
+    linear-gradient(155deg, #FCFBF8 0%, #F9F7F2 55%, #F6F5F0 100%);
+  color: var(--pv-ink);
+}
+
+.bg-studio-light {
+  background:
+    radial-gradient(ellipse 920px 620px at 15% 18%, rgba(219, 234, 254, 0.52), transparent 66%),
+    radial-gradient(ellipse 880px 640px at 86% 84%, rgba(238, 242, 255, 0.65), transparent 68%),
+    linear-gradient(155deg, #FCFDFF 0%, #F5F8FD 54%, #F2F5FC 100%);
+  color: var(--pv-ink);
+}
+
+.bg-studio-warm, .bg-peach {
+  background:
+    radial-gradient(ellipse 920px 640px at 82% 20%, rgba(254, 215, 170, 0.56), transparent 65%),
+    radial-gradient(ellipse 900px 640px at 14% 86%, rgba(254, 240, 138, 0.36), transparent 68%),
+    linear-gradient(145deg, #FFFDF9 0%, #FFF7ED 55%, #FEF6E7 100%);
+  color: var(--pv-ink);
+}
+
+.bg-studio-mint, .bg-mint {
+  background:
+    radial-gradient(ellipse 920px 640px at 84% 22%, rgba(167, 243, 208, 0.48), transparent 65%),
+    radial-gradient(ellipse 900px 640px at 12% 84%, rgba(209, 250, 229, 0.48), transparent 65%),
+    linear-gradient(155deg, #FAFEFC 0%, #EFFBF5 100%);
+  color: var(--pv-ink);
+}
+
+.bg-blush {
+  background:
+    radial-gradient(ellipse 920px 640px at 20% 22%, rgba(251, 207, 232, 0.44), transparent 66%),
+    radial-gradient(ellipse 920px 660px at 85% 80%, rgba(221, 214, 254, 0.48), transparent 68%),
+    linear-gradient(150deg, #FFFCFE 0%, #FBF5FF 54%, #F5F3FF 100%);
+  color: var(--pv-ink);
+}
+
+.bg-sky-bright {
+  background:
+    radial-gradient(ellipse 920px 640px at 50% 10%, rgba(147, 197, 253, 0.42), transparent 68%),
+    linear-gradient(160deg, #F8FBFF 0%, #EEF5FF 55%, #E6F0FF 100%);
+  color: var(--pv-ink);
+}
+
+/* Wufan-style Vibrant Indigo Pop (Mini-Turn / Multi-Agent Constellation) */
+.bg-indigo-pop {
+  background:
+    radial-gradient(ellipse 980px 660px at 22% 18%, rgba(129, 140, 248, 0.44), transparent 64%),
+    radial-gradient(ellipse 940px 660px at 80% 84%, rgba(56, 189, 248, 0.28), transparent 66%),
+    linear-gradient(142deg, #2737C9 0%, #3743D9 52%, #4338CA 100%);
+  color: #FFFFFF;
+}
+
+/* Reserved ONLY for the single Dark Twist Silence Break! */
+.bg-dark-void {
+  background: radial-gradient(circle at 50% 50%, #0D1220 0%, #06080E 76%);
+  color: #F8FAFC;
+}
+
+.bg-electric-burst {
+  background:
+    radial-gradient(ellipse 960px 660px at 18% 20%, rgba(125, 211, 252, 0.48), transparent 62%),
+    radial-gradient(ellipse 960px 700px at 84% 80%, rgba(167, 139, 250, 0.62), transparent 66%),
+    linear-gradient(135deg, #2557F6 0%, #3F76FF 48%, #6366F1 100%);
+  color: #FFFFFF;
+}
+
+/* Reserved for 1 Contrasting High-Precision Climax Telemetry World */
+.bg-cyber-twin, .bg-cyber-cockpit {
+  background:
+    radial-gradient(ellipse 980px 620px at 50% 38%, rgba(14, 165, 233, 0.22), transparent 64%),
+    radial-gradient(ellipse 760px 540px at 84% 84%, rgba(16, 185, 129, 0.14), transparent 66%),
+    linear-gradient(160deg, #071120 0%, #0C1B33 52%, #07101E 100%);
+  color: #F1F5F9;
+}
+
+.pv-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.022;
+  z-index: 90;
+  background-image: radial-gradient(rgba(20, 22, 26, 0.45) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+/* ==========================================================================
+   Camera-First Micro-Framing Rig
+   ========================================================================== */
+.pv-cam-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1800px;
+}
+
+.pv-cam-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.pv-glyph {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.pv-depth-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   v4 Inside-the-UI Camera Travel (Workspace Macro Stage + Box Select)
+   ========================================================================== */
+.pv-ws-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1800px;
+}
+
+.pv-ws-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.pv-ws-shell {
+  position: absolute;
+  left: 80px;
+  top: 56px;
+  width: 1760px;
+  height: 968px;
+  border-radius: 28px;
+  background: #FFFFFF;
+  box-shadow:
+    0 52px 130px -24px rgba(15, 23, 42, 0.2),
+    0 18px 42px -12px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+
+.pv-ws-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+
+.pv-ws-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.pv-ws-boxsel {
+  position: absolute;
+  border: 3.5px solid var(--pv-accent);
+  border-radius: 18px;
+  background: rgba(63, 118, 255, 0.08);
+  box-shadow:
+    0 0 0 6px rgba(63, 118, 255, 0.14),
+    0 20px 44px rgba(63, 118, 255, 0.22);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pv-ws-boxsel-tag {
+  position: absolute;
+  top: -46px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--pv-accent);
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(63, 118, 255, 0.34);
+}
+
+.pv-ws-boxsel-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  border: 2.5px solid var(--pv-accent);
+}
+.pv-ws-boxsel-handle.tl { left: -7px; top: -7px; }
+.pv-ws-boxsel-handle.tr { right: -7px; top: -7px; }
+.pv-ws-boxsel-handle.bl { left: -7px; bottom: -7px; }
+.pv-ws-boxsel-handle.br { right: -7px; bottom: -7px; }
+
+.pv-ws-spotlight {
+  position: absolute;
+  border-radius: 20px;
+  border: 3px solid var(--pv-accent);
+  box-shadow:
+    0 0 0 9999px rgba(15, 23, 42, 0.18),
+    0 0 0 8px rgba(63, 118, 255, 0.18);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Pure-Code Tactile Components & Brand-Native Living Mascot (v4)
+   ========================================================================== */
+.pv-tactile-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 32px;
+  box-shadow:
+    0 34px 76px -18px rgba(15, 23, 42, 0.12),
+    0 12px 26px -10px rgba(15, 23, 42, 0.06),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(15, 23, 42, 0.045);
+}
+
+.pv-tactile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 32px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow:
+    0 22px 48px -12px rgba(15, 23, 42, 0.11),
+    0 6px 16px -6px rgba(15, 23, 42, 0.05),
+    inset 0 2px 0 #FFFFFF,
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+/* Brand-Native Living Badge Mascot (supports rounded-square logo OR clay orb) */
+.pv-brand-mascot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 28% 22%, #74AEFF 0%, #3F76FF 56%, #244FD4 100%);
+  box-shadow:
+    inset 0 12px 24px rgba(255, 255, 255, 0.48),
+    inset 0 -16px 28px rgba(23, 55, 178, 0.5),
+    0 30px 64px -12px rgba(63, 118, 255, 0.42);
+  will-change: transform;
+}
+
+.pv-brand-mascot.rounded-square {
+  border-radius: 28%;
+}
+
+.pv-brand-mascot.orb {
+  border-radius: 50%;
+}
+
+.pv-brand-mascot-face {
+  width: 72%;
+  height: 72%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 34% 26%, #FFFFFF 0%, #F1F5FB 90%);
+  box-shadow: inset 0 4px 10px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  position: relative;
+}
+
+.pv-brand-mascot-letter {
+  font-weight: 900;
+  color: var(--pv-accent);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pv-clay-orb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #7CC4FF 0%, #3F76FF 58%, #2551D6 100%);
+  box-shadow:
+    inset 0 14px 26px rgba(255, 255, 255, 0.55),
+    inset 0 -18px 30px rgba(29, 78, 216, 0.48),
+    0 32px 62px -12px rgba(63, 118, 255, 0.38);
+  will-change: transform;
+}
+
+.pv-clay-face {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F2F5FA 88%);
+  box-shadow: inset 0 5px 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17%;
+}
+
+.pv-clay-eyes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.pv-clay-eye {
+  width: 22%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #475569 0%, #0F172A 42%, #020617 100%);
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.pv-clay-eye::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   v4 Full-Bleed 3D Macro Mechanical Keyboard (Wufan 01:24 Frame-Filling Scale!)
+   ========================================================================== */
+.pv-macro-kbd-stage {
+  position: absolute;
+  inset: -160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #E7ECF4 0%, #CFD7E4 100%);
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.pv-macro-kbd-board {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 54px;
+  border-radius: 48px;
+  background: linear-gradient(160deg, #E2E8F0 0%, #CBD5E1 100%);
+  transform: rotateX(22deg) rotateZ(-10deg) scale(1.22);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 8px 26px rgba(15, 23, 42, 0.14);
+}
+
+.pv-macro-kbd-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.pv-macro-cap {
+  width: 210px;
+  height: 186px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 72%, #E3EAF3 100%);
+  color: #475569;
+  font-family: var(--pv-font-mono);
+  font-size: 46px;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 28px 34px;
+  box-shadow:
+    0 22px 0 #BCC6D6,
+    0 34px 42px rgba(15, 23, 42, 0.16),
+    inset 0 4px 6px #FFFFFF,
+    inset 0 -10px 22px rgba(148, 163, 184, 0.22);
+  will-change: transform, box-shadow;
+}
+
+.pv-macro-cap.wide {
+  width: 310px;
+}
+
+.pv-macro-cap.hero-enter {
+  width: 560px;
+  height: 204px;
+  padding: 0 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border-radius: 38px;
+  background: linear-gradient(180deg, #568AFF 0%, #3768FF 62%, #254EE8 100%);
+  color: #FFFFFF;
+  font-family: var(--pv-font-sans);
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 26px 0 #1B3BB8,
+    0 44px 72px rgba(37, 99, 235, 0.44),
+    inset 0 5px 8px rgba(255, 255, 255, 0.46),
+    inset 0 -10px 18px rgba(23, 47, 148, 0.34);
+}
+
+/* Legacy compact keycap kept for backward compatibility */
+.pv-keycap-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 56px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #5486FF 0%, #3F76FF 65%, #2E61E8 100%);
+  color: #FFFFFF;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 16px 0 #1E44B8,
+    0 28px 46px rgba(37, 99, 235, 0.34),
+    inset 0 3px 6px rgba(255, 255, 255, 0.45),
+    inset 0 -4px 10px rgba(30, 58, 138, 0.28);
+  will-change: transform, box-shadow;
+}
+
+.pv-kbd-deck {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 34px 40px 44px;
+  border-radius: 42px;
+  background: linear-gradient(165deg, #F8FAFC 0%, #EDF1F7 65%, #DFE6F0 100%);
+  box-shadow:
+    0 22px 0 #CBD5E1,
+    0 54px 110px -18px rgba(15, 23, 42, 0.22),
+    inset 0 3px 4px #FFFFFF,
+    0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+}
+.pv-kbd-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.pv-kbd-cap-sm {
+  height: 82px;
+  min-width: 86px;
+  padding: 0 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 78%, #E6ECF5 100%);
+  color: #64748B;
+  font-family: var(--pv-font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 11px 0 #CBD5E1, 0 18px 28px rgba(15, 23, 42, 0.08), inset 0 2px 3px #FFFFFF;
+}
+
+/* ==========================================================================
+   Typography & Hero Copy
+   ========================================================================== */
+.pv-hero-type {
+  font-size: 98px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--pv-ink);
+}
+
+.pv-sub-type {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--pv-muted);
+}
+
+.pv-hl-yellow {
+  display: inline-block;
+  padding: 2px 22px 8px;
+  border-radius: 18px;
+  background: var(--pv-highlight);
+  color: #14161A;
+}
+
+.pv-hl-blue {
+  display: inline-block;
+  padding: 2px 22px 8px;
+  border-radius: 18px;
+  background: #E8F0FF;
+  color: var(--pv-accent);
+}
+
+.pv-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 38px;
+  border-radius: 32px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.1);
+}
+.pv-bubble.user { background: #D6EBFF; color: #0F172A; border-bottom-right-radius: 10px; }
+.pv-bubble.ai { background: #FFFFFF; color: #0F172A; border: 1.5px solid rgba(15, 23, 42, 0.06); border-bottom-left-radius: 10px; }
+
+/* ==========================================================================
+   v4 Five-Step Grand Silence Twist Stage (Wufan 02:07-02:23 Architecture)
+   ========================================================================== */
+.pv-twist-void {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+}
+
+.pv-twist-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.42) 0%, rgba(30, 58, 138, 0.65) 45%, #070A14 88%);
+}
+
+.pv-twist-line {
+  font-size: 112px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: baseline;
+  will-change: transform, opacity;
+}
+
+.pv-twist-qmark {
+  color: #F2FF6B;
+  margin-left: 6px;
+  display: inline-block;
+  transform-origin: left bottom;
+  text-shadow: 0 8px 34px rgba(242, 255, 107, 0.36);
+}
+
+.pv-twist-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  border: 14px solid rgba(191, 219, 254, 0.92);
+  box-shadow: 0 0 60px rgba(96, 165, 250, 0.8);
+  opacity: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.pv-twist-electric {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+
+.pv-twist-frame-lines {
+  position: absolute;
+  width: 1260px;
+  height: 520px;
+  border-radius: 58px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.pv-twist-swap-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  z-index: 20;
+}
+
+.pv-twist-lead {
+  font-size: 108px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-shadow: 0 18px 46px rgba(15, 23, 42, 0.24);
+}
+
+.pv-twist-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 42px 16px;
+  border-radius: 26px;
+  background: #F2FF6B;
+  color: #14161A;
+  font-size: 108px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  box-shadow: 0 26px 56px rgba(15, 23, 42, 0.26);
+  will-change: transform, opacity;
+}
+
+.pv-twist-sub {
+  font-size: 46px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.01em;
+  z-index: 20;
+}
+
+/* ==========================================================================
+   3D Tilted Product Window + Odometer + Cursor + Prompt Pill + Toggle
+   ========================================================================== */
+.pv-window-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+.pv-window-3d {
+  position: relative;
+  width: 1560px;
+  height: 920px;
+  border-radius: 32px;
+  background: var(--pv-surface);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 50px 120px -18px rgba(15, 23, 42, 0.14),
+    0 14px 34px -10px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.pv-win-sidebar {
+  width: 82px;
+  flex-shrink: 0;
+  background: #FAFBFD;
+  border-right: 1px solid rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  gap: 18px;
+}
+.pv-win-logo-dot { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: var(--pv-ink); }
+.pv-win-nav-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #64748B; }
+.pv-win-nav-icon.active { background: #14161A; color: #FFFFFF; }
+.pv-win-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #FFFFFF; }
+.pv-win-topbar { height: 68px; padding: 0 28px; border-bottom: 1px solid rgba(15, 23, 42, 0.06); display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.94); }
+.pv-win-crumb { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
+.pv-win-crumb .muted { color: #64748B; font-weight: 600; }
+.pv-win-actions { display: flex; align-items: center; gap: 14px; }
+.pv-win-action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 12px; font-size: 16px; font-weight: 700; color: #334155; }
+.pv-win-action-btn.primary-pill { background: #14161A; color: #FFFFFF; border-radius: 999px; padding: 10px 22px; }
+.pv-win-body { position: relative; flex: 1; padding: 32px 36px; overflow: hidden; }
+
+/* Mechanical Vertical Reel Odometer (Zero Ghosting) */
+.pv-odometer { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; font-weight: 900; line-height: 1.08; letter-spacing: -0.04em; }
+.pv-odo-slot {
+  position: relative;
+  display: inline-block;
+  height: 1.08em;
+  min-width: 0.62em;
+  overflow: hidden;
+  vertical-align: bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+}
+.pv-odo-strip { display: flex; flex-direction: column; align-items: center; will-change: transform; }
+.pv-odo-cell { display: block; height: 1.08em; line-height: 1.08em; text-align: center; }
+.pv-odo-sep { display: inline-block; vertical-align: bottom; line-height: 1.08em; }
+
+/* Multiplayer Cursor */
+.pv-cursor { position: absolute; left: 0; top: 0; z-index: 60; pointer-events: none; transform: translate3d(-200px, -200px, 0); will-change: transform, opacity; }
+.pv-cursor-arrow { width: 42px; height: 42px; filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.24)); transform-origin: 4px 4px; }
+.pv-cursor-pill {
+  position: absolute;
+  left: 26px;
+  top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+}
+.pv-cursor-avatar { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; }
+.pv-cursor-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pv-cursor-ripple { position: absolute; left: -18px; top: -18px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--pv-accent); opacity: 0; transform: scale(0.3); pointer-events: none; }
+
+/* Prompt Input Pill */
+.pv-prompt-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 820px;
+  height: 124px;
+  padding: 0 24px 0 46px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 36px 90px -16px rgba(15, 23, 42, 0.24), 0 10px 24px rgba(15, 23, 42, 0.1), inset 0 2px 0 #FFFFFF;
+}
+.pv-prompt-text { display: flex; align-items: center; gap: 12px; font-size: 48px; font-weight: 900; color: #14161A; letter-spacing: -0.02em; white-space: nowrap; }
+.pv-prompt-caret { display: inline-block; width: 4px; height: 52px; border-radius: 2px; background: var(--pv-accent); }
+.pv-prompt-send { position: relative; width: 78px; height: 78px; border-radius: 50%; background: linear-gradient(145deg, #5486FF, #3F76FF); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 12px 26px rgba(63, 118, 255, 0.36); }
+.pv-prompt-ring { position: absolute; inset: -12px; border-radius: 50%; border: 3px solid rgba(63, 118, 255, 0.65); opacity: 0; transform: scale(0.7); }
+
+/* Toggle / Stamp / Highlighter */
+.pv-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 28px 36px; border-radius: 30px; background: #FFFFFF; box-shadow: 0 24px 54px -14px rgba(15, 23, 42, 0.1), inset 0 2px 0 #FFFFFF; }
+.pv-toggle-track { position: relative; width: 116px; height: 64px; border-radius: 999px; background: #E2E8F0; padding: 6px; }
+.pv-toggle-knob { width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 5px 14px rgba(15, 23, 42, 0.15); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: #64748B; }
+.pv-stamp { display: inline-block; padding: 14px 38px; border: 6px solid #10B981; border-radius: 20px; background: rgba(16, 185, 129, 0.1); color: #059669; font-size: 46px; font-weight: 900; letter-spacing: 0.05em; transform: rotate(-5deg); }
+.pv-marker-hl { position: relative; display: inline; background: linear-gradient(90deg, var(--pv-highlight) var(--hl-p, 0%), transparent var(--hl-p, 0%)); padding: 2px 10px; border-radius: 8px; }
+
+/* ==========================================================================
+   2.5D Real Product Proof Glass Plate + Physical Lanyard
+   ========================================================================== */
+.pv-proof-stage { position: relative; display: flex; align-items: center; justify-content: center; perspective: 1800px; transform-style: preserve-3d; }
+.pv-proof-frame {
+  position: relative;
+  width: 1320px;
+  height: 760px;
+  border-radius: 34px;
+  padding: 14px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 251, 0.92) 100%);
+  box-shadow: 0 56px 120px -22px rgba(15, 23, 42, 0.20), 0 18px 38px -12px rgba(15, 23, 42, 0.09), inset 0 2px 0 #FFFFFF, 0 0 0 1px rgba(15, 23, 42, 0.06);
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.pv-proof-viewport { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #F7F8FA; border: 1px solid rgba(15, 23, 42, 0.06); }
+.pv-proof-viewport img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.pv-proof-badge { position: absolute; top: -24px; left: 38px; z-index: 10; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; background: #14161A; color: #FFFFFF; font-size: 20px; font-weight: 800; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2); }
+.pv-proof-dot { width: 10px; height: 10px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28); }
+.pv-proof-reticle { position: absolute; width: 240px; height: 66px; border-radius: 16px; border: 3.5px solid var(--pv-accent); box-shadow: 0 0 0 8px rgba(63, 118, 255, 0.14), 0 16px 36px rgba(63, 118, 255, 0.28); pointer-events: none; opacity: 0; }
+
+/* ==========================================================================
+   v4 Visual Callback Wall (Real Screenshots + Multi-Aesthetic Mini-UI Tiles!)
+   ========================================================================== */
+.pv-callback-world, .pv-collage-world {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+.pv-callback-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 520px);
+  gap: 28px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.pv-callback-tile {
+  position: relative;
+  height: 300px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow:
+    0 32px 72px -18px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.pv-callback-tile.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+
+.pv-callback-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(20, 22, 26, 0.84);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.pv-callback-tile.mini-ui {
+  padding: 24px 26px;
+  justify-content: space-between;
+}
+
+.pv-callback-tile.hero-center {
+  background: linear-gradient(135deg, #2557F6 0%, #3F76FF 52%, #6366F1 100%);
+  color: #FFFFFF;
+  padding: 32px 36px;
+  justify-content: space-between;
+  box-shadow: 0 36px 84px -14px rgba(63, 118, 255, 0.42);
+}
+
+/* Legacy collage classes retained for backward compatibility */
+.pv-collage-grid { display: grid; grid-template-columns: repeat(3, 460px); gap: 28px; transform-style: preserve-3d; will-change: transform, opacity; }
+.pv-collage-tile { position: relative; height: 258px; padding: 28px 32px; border-radius: 28px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFE 100%); box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.12), inset 0 2px 0 #FFFFFF, 0 0 0 1px rgba(15, 23, 42, 0.055); display: flex; flex-direction: column; justify-content: space-between; }
+.pv-collage-tile.accent-tile { background: linear-gradient(135deg, #2557F6 0%, #3F76FF 52%, #6366F1 100%); color: #FFFFFF; }
+.pv-collage-tile-tag { font-size: 18px; font-weight: 800; color: var(--pv-muted); }
+.pv-collage-tile.accent-tile .pv-collage-tile-tag { color: rgba(255, 255, 255, 0.84); }
+.pv-collage-tile-stat { font-size: 58px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+.pv-collage-tile-title { font-size: 24px; font-weight: 800; }
+
+/* ==========================================================================
+   Global Physical Match-Cut Transition Overlays (v4 Motivated — NO hardcoded red container!)
+   ========================================================================== */
+#pv-fx-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.fx-barcode-curtain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #14161A 0px, #14161A 32px,
+    #FAF9F6 32px, #FAF9F6 54px,
+    #14161A 54px, #14161A 70px,
+    #FAF9F6 70px, #FAF9F6 114px,
+    #14161A 114px, #14161A 158px,
+    #FAF9F6 158px, #FAF9F6 186px
+  );
+  transform-origin: center center;
+}
+
+/* Default clean frosted studio sliding panels (themed dynamically via data-style!) */
+.fx-door-left, .fx-door-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  opacity: 0;
+  background: linear-gradient(160deg, #F8FAFC 0%, #EEF2F8 100%);
+  box-shadow: inset -4px 0 18px rgba(15, 23, 42, 0.08);
+}
+.fx-door-left { left: 0; border-right: 2px solid rgba(15, 23, 42, 0.08); }
+.fx-door-right { right: 0; border-left: 2px solid rgba(15, 23, 42, 0.08); }
+
+.fx-door-left[data-style="cobalt-gate"],
+.fx-door-right[data-style="cobalt-gate"] {
+  background: linear-gradient(155deg, #1E3A8A 0%, #2563EB 55%, #3B82F6 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.fx-door-left[data-style="mint-shutter"],
+.fx-door-right[data-style="mint-shutter"] {
+  background: linear-gradient(155deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.fx-door-left[data-style="dark-slate"],
+.fx-door-right[data-style="dark-slate"] {
+  background: linear-gradient(160deg, #0B1528 0%, #132342 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+/* Explicit opt-in ONLY for real shipping-container logistics scenes */
+.fx-door-left[data-style="container-red"],
+.fx-door-right[data-style="container-red"] {
+  background: repeating-linear-gradient(
+    90deg,
+    #E04F33 0px, #E04F33 38px,
+    #C53D23 38px, #C53D23 50px,
+    #ED6347 50px, #ED6347 60px
+  );
+  border-color: #991B1B;
+}
+
+.fx-shutter {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #0D111A;
+}
+
+.fx-radial-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2400px;
+  height: 2400px;
+  margin-left: -1200px;
+  margin-top: -1200px;
+  border-radius: 50%;
+  border: 60px solid rgba(147, 197, 253, 0.85);
+  background: radial-gradient(circle, rgba(63, 118, 255, 0.25) 0%, rgba(99, 102, 241, 0.9) 70%);
+  opacity: 0;
+  transform: scale(0.02);
+}

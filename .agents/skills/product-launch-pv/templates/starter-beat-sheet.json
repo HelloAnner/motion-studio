@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Demo产品 · 探索业务新世界",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "bpm": 120,
+    "bgmPreset": "funky-chunk.mp3",
+    "bgmSourceBpm": 115,
+    "bgmOffsetSec": 0.025,
+    "peakBgmPreset": "hyperfun.mp3",
+    "peakBgmSourceBpm": 120,
+    "peakBgmOffsetSec": 4.0,
+    "durationSec": 44.0,
+    "bgmFile": "",
+    "storyProp": "新品发布会提案"
+  },
+  "scenes": [
+    {
+      "id": "s01_intro",
+      "act": 1,
+      "chapter": "今天，和谁一起开工？",
+      "archetype": "story-hook",
+      "tone": "ivory",
+      "energy": "normal",
+      "startSec": 0.0,
+      "endSec": 4.5,
+      "transition": "none",
+      "cameraMoves": ["type-hook", "dot-zoom"],
+      "copyLines": ["今天，和谁一起开工？", "AI 原生业务空间"],
+      "sfx": [
+        { "atSec": 0.35, "kind": "key", "repeat": 8, "stepMs": 95, "gain": 0.55 },
+        { "atSec": 1.75, "kind": "pop", "gain": 0.85 },
+        { "atSec": 2.3, "kind": "chime", "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "s02_workspace",
+      "act": 1,
+      "chapter": "真实工作台 · 查数据、提效率",
+      "archetype": "workspace-macro",
+      "tone": "mint",
+      "energy": "normal",
+      "startSec": 4.5,
+      "endSec": 9.5,
+      "transition": "zoom-through",
+      "cameraMoves": ["macro-focus", "pull-back-context"],
+      "copyLines": ["这个月签了多少？", "¥286,000", "比上月多 26%"],
+      "sfx": [
+        { "atSec": 5.0, "kind": "pop", "gain": 0.78 },
+        { "atSec": 5.6, "kind": "tick", "repeat": 8, "stepMs": 80, "gain": 0.65 },
+        { "atSec": 7.6, "kind": "click", "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "s03_mini_turn",
+      "act": 2,
+      "chapter": "就你一个？还有全队搭档",
+      "archetype": "mini-turn",
+      "miniTurn": true,
+      "tone": "indigo-pop",
+      "energy": "calm",
+      "startSec": 9.5,
+      "endSec": 12.0,
+      "transition": "whip-left",
+      "cameraMoves": ["mascot-peek", "team-reveal"],
+      "copyLines": ["办大事，就你一个？", "全队一起上"],
+      "sfx": [
+        { "atSec": 9.8, "kind": "pop", "gain": 0.86 },
+        { "atSec": 10.9, "kind": "chime", "gain": 0.88 }
+      ]
+    },
+    {
+      "id": "s04_keyboard_launch",
+      "act": 3,
+      "chapter": "训练达标，一键上岗",
+      "archetype": "macro-keyboard",
+      "tone": "light",
+      "energy": "pre-twist",
+      "startSec": 12.0,
+      "endSec": 17.5,
+      "transition": "whip-up",
+      "cameraMoves": ["score-climb", "full-bleed-keycap-press"],
+      "copyLines": ["87 分", "上岗 ↵", "准备好了"],
+      "sfx": [
+        { "atSec": 12.4, "kind": "tick", "repeat": 8, "stepMs": 75, "gain": 0.65 },
+        { "atSec": 14.5, "kind": "stamp", "gain": 0.94 },
+        { "atSec": 14.9, "kind": "chime", "gain": 0.9 }
+      ]
+    },
+    {
+      "id": "s05_dark_twist",
+      "act": 4,
+      "chapter": "除了一起做事，还能一起创造",
+      "archetype": "dark-twist",
+      "tone": "dark",
+      "energy": "silence-break",
+      "twistSpec": {
+        "preCoolSec": 1.6,
+        "silence1Sec": 1.85,
+        "silence2Sec": 1.25,
+        "riserSec": 1.2
+      },
+      "startSec": 17.5,
+      "endSec": 24.5,
+      "transition": "cross-breathe",
+      "cameraMoves": ["vacuum-silence", "qmark-pop", "electric-rise", "cursor-flip"],
+      "copyLines": ["这就是全部。", "这就是全部吗？", "除了一起做事", "还能一起创造"],
+      "sfx": [
+        { "atSec": 19.35, "kind": "pop", "gain": 0.9 },
+        { "atSec": 20.6, "kind": "riser", "gain": 0.96 },
+        { "atSec": 21.8, "kind": "stamp", "gain": 0.92 },
+        { "atSec": 22.8, "kind": "click", "gain": 0.9 }
+      ]
+    },
+    {
+      "id": "s06_world_cockpit",
+      "act": 4,
+      "chapter": "一句话搭出设备驾驶舱",
+      "archetype": "cockpit-world",
+      "tone": "cyber-cockpit",
+      "energy": "peak",
+      "startSec": 24.5,
+      "endSec": 29.5,
+      "transition": "panel-wipe",
+      "doorStyle": "dark-slate",
+      "cameraMoves": ["prompt-type", "cockpit-push"],
+      "copyLines": ["帮我搭个", "设备驾驶舱", "检测通过"],
+      "sfx": [
+        { "atSec": 24.75, "kind": "key", "repeat": 7, "stepMs": 80, "gain": 0.6 },
+        { "atSec": 25.75, "kind": "click", "gain": 0.92 },
+        { "atSec": 26.05, "kind": "whoosh", "gain": 0.85 },
+        { "atSec": 27.9, "kind": "stamp", "gain": 0.92 }
+      ]
+    },
+    {
+      "id": "s07_world_ops",
+      "act": 4,
+      "chapter": "一句话造出业务协作台",
+      "archetype": "prompt-burst",
+      "tone": "blush",
+      "energy": "peak",
+      "startSec": 29.5,
+      "endSec": 34.5,
+      "transition": "whip-left",
+      "cameraMoves": ["prompt-type", "box-select-insight"],
+      "copyLines": ["帮我做个", "报修工单", "自动派发"],
+      "sfx": [
+        { "atSec": 29.75, "kind": "key", "repeat": 7, "stepMs": 80, "gain": 0.6 },
+        { "atSec": 30.75, "kind": "click", "gain": 0.92 },
+        { "atSec": 32.6, "kind": "toggle", "gain": 0.96 }
+      ]
+    },
+    {
+      "id": "s08_callback_wall",
+      "act": 4,
+      "chapter": "团队共同创造的成果",
+      "archetype": "visual-callback",
+      "callbackScenes": ["s02_workspace", "s04_keyboard_launch", "s06_world_cockpit", "s07_world_ops"],
+      "tone": "ivory",
+      "energy": "peak",
+      "startSec": 34.5,
+      "endSec": 39.0,
+      "transition": "zoom-through",
+      "cameraMoves": ["callback-pullback-3d"],
+      "copyLines": ["共同创造的成果"],
+      "sfx": [
+        { "atSec": 34.7, "kind": "whoosh", "gain": 0.85 },
+        { "atSec": 35.8, "kind": "pop", "repeat": 3, "stepMs": 140, "gain": 0.65 }
+      ]
+    },
+    {
+      "id": "s09_closing",
+      "act": 4,
+      "chapter": "人和 AI，探索业务新世界",
+      "archetype": "closing-brand",
+      "tone": "ivory",
+      "energy": "closing",
+      "startSec": 39.0,
+      "endSec": 44.0,
+      "transition": "cross-breathe",
+      "cameraMoves": ["highlight-sweep", "brand-lockup"],
+      "copyLines": ["人和 AI", "探索业务新世界"],
+      "sfx": [
+        { "atSec": 39.5, "kind": "highlight", "gain": 0.85 },
+        { "atSec": 41.2, "kind": "chime", "gain": 0.95 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+# ==============================================================================
+# Motion Studio — Public Repo .gitignore
+# Keep only real code, local skill text files, principles, and README screenshots.
+# ==============================================================================
+
+# Agent workspace entry markdown & personal notes (never push to public repo)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+principle/personal-notes.md
+
+# Private episode workspaces, raw captures, reference videos & experiments
+projects/
+videos/
+topics/
+effects/
+examples/
+
+# Secrets, environment & OS junk
+.env
+.env.*
+*.pem
+*.key
+*.secret
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies, build caches & compiled binaries
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.hyperframes/
+pipeline/bin/
+*.min.js
+
+# Media, fonts & binary assets (keep repo lean; allowlist ONLY docs/screenshots/)
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.mpg
+*.mpeg
+*.mts
+*.m2ts
+*.mxf
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.m4a
+*.aac
+*.flac
+*.aif
+*.aiff
+*.ogg
+*.opus
+*.caf
+*.weba
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.psd
+*.ai
+*.pdf
+*.zip
+*.tar.gz
+
+# Explicitly allowlist curated README showcase screenshots
+!docs/
+!docs/screenshots/
+!docs/screenshots/*.jpg

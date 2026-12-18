@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Motion Studio — Shared Warm Paper Design Foundation (Tokens & HUD only)
+   Every episode authors its own bespoke visuals in <episode>/03-制作/scenes.css
+   ========================================================================== */
+
+:root {
+  --bg-paper: #f6f2e8;
+  --bg-grid-line: rgba(162, 148, 126, 0.15);
+
+  --surface-card: #fcf9f2;
+  --surface-paper-white: #ffffff;
+  --surface-tint: #eee8da;
+
+  --ink-primary: #24221e;
+  --ink-secondary: #59534a;
+  --ink-muted: #666057;
+  --ink-hairline: rgba(138, 126, 108, 0.24);
+  --ink-dormant: #b5aea0;
+
+  --accent-gold: #94661e;
+  --accent-gold-bright: #b88435;
+  --accent-gold-soft: rgba(148, 102, 30, 0.13);
+  --highlight-yellow: #fde087;
+  --accent-terracotta: #ba4f35;
+  --accent-terracotta-soft: rgba(186, 79, 53, 0.12);
+  --accent-sage: #3f735c;
+  --accent-sage-soft: rgba(63, 115, 92, 0.12);
+
+  --shadow-soft: 0 10px 28px rgba(68, 56, 36, 0.08), 0 2px 6px rgba(68, 56, 36, 0.04);
+  --shadow-elevated: 0 22px 54px rgba(48, 40, 28, 0.13), 0 5px 14px rgba(48, 40, 28, 0.06);
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Monaco", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: var(--stage-w, 1920px);
+  height: var(--stage-h, 1080px);
+  overflow: hidden;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Shared Warm Paper Grid Canvas */
+#stage-root {
+  position: relative;
+  width: var(--stage-w, 1920px);
+  height: var(--stage-h, 1080px);
+  overflow: hidden;
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+#stage-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(176, 158, 128, 0.17) 100%);
+  z-index: 1;
+}
+
+#paper-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.032;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#scenes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: var(--stage-w, 1920px);
+  height: var(--stage-h, 1080px);
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+
+/* Subtle Editorial HUD */
+#hud-chapter {
+  position: absolute;
+  top: 40px;
+  left: 56px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.88);
+  border: 1px solid rgba(162, 148, 126, 0.28);
+  box-shadow: 0 4px 14px rgba(68, 56, 36, 0.05);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
+}
+
+#hud-chapter .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+#stage-root[data-tone="dark"] #hud-chapter {
+  background: rgba(24, 24, 28, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(246, 242, 232, 0.88);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+#stage-root[data-tone="dark"] #hud-chapter .dot {
+  background: #fde087;
+}
+
+#hud-subtitle {
+  position: absolute;
+  left: 160px;
+  right: 160px;
+  bottom: 44px;
+  z-index: 50;
+  text-align: center;
+  pointer-events: none;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hud-subtitle-text {
+  display: inline-block;
+  padding: 6px 24px;
+  border-radius: 10px;
+  background: rgba(246, 242, 232, 0.88);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  letter-spacing: 0.025em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+#stage-root[data-tone="dark"] #hud-subtitle-text {
+  background: rgba(16, 16, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8f5ee;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+#hud-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: rgba(162, 148, 126, 0.22);
+  z-index: 60;
+}
+
+#hud-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-bright));
+}
+
+/* Shared Motion Primitives: Shallow DOF Document Camera & Highlighter */
+.dof-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.dof-camera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.dof-sheet {
+  position: relative;
+  border-radius: 20px;
+  background: var(--surface-paper-white);
+  border: 1px solid rgba(162, 148, 126, 0.28);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.dof-layer-blur {
+  filter: blur(2.6px);
+  opacity: 0.42;
+}
+
+.dof-layer-sharp {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 680px 190px at var(--fx, 50%) var(--fy, 50%), #000 46%, rgba(0, 0, 0, 0.84) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 680px 190px at var(--fx, 50%) var(--fy, 50%), #000 46%, rgba(0, 0, 0, 0.84) 70%, transparent 100%);
+}
+
+.hl-mark {
+  padding: 2px 6px;
+  margin: 0 -2px;
+  border-radius: 6px;
+  background-image: linear-gradient(var(--highlight-yellow), var(--highlight-yellow));
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: var(--hl-p, 0%) 90%;
+  color: #1c1a17;
+  font-weight: 600;
+}
+
+.studio-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.28));
+  opacity: 0;
+}
+
+/* Shared Real-Web Browser Frame + Translucent Highlighter Ink */
+.web-sheet {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(138, 126, 108, 0.32);
+  box-shadow: 0 30px 80px rgba(34, 28, 18, 0.2), 0 8px 22px rgba(34, 28, 18, 0.08);
+}
+
+.web-sheet.dark {
+  background: #0d0d0f;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.web-chrome {
+  height: 42px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.web-chrome.light {
+  background: #f2eee6;
+  border-bottom: 1px solid #e2dbce;
+  color: var(--ink-secondary);
+}
+
+.web-chrome.dark {
+  background: #17171a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a6a39d;
+}
+
+.web-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.web-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(150, 142, 130, 0.45);
+}
+
+.web-url {
+  letter-spacing: 0.02em;
+}
+
+.web-live-dot {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7c5112;
+}
+
+.web-chrome.dark .web-live-dot {
+  color: #e4b65c;
+}
+
+.web-stack {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.web-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.web-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.web-blur-layer {
+  filter: blur(3.2px);
+  opacity: 0.55;
+}
+
+.web-sharp-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 1800px 1200px at 50% 50%, #000 85%, #000 100%);
+  mask-image: radial-gradient(ellipse 1800px 1200px at 50% 50%, #000 85%, #000 100%);
+}
+
+.web-hl-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.web-hl {
+  position: absolute;
+  border-radius: 6px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.web-hl.on-light {
+  background: rgba(253, 224, 110, 0.65);
+  mix-blend-mode: multiply;
+  box-shadow: 0 0 0 2px rgba(212, 160, 42, 0.35);
+}
+
+.web-hl.on-dark {
+  background: rgba(253, 214, 96, 0.24);
+  border: 2px solid rgba(253, 214, 96, 0.88);
+  box-shadow: 0 0 24px rgba(253, 214, 96, 0.28);
+}
+
+.web-callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.web-callout {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(36, 34, 30, 0.92);
+  color: #fcf9f2;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(253, 224, 135, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  white-space: nowrap;
+}
+
+.web-callout .wc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fde087;
+}
+
+/* ==========================================================================
+   Workflow B (demo-led-hybrid): Continuous A-Roll Screencast Layer & Spotlight
+   ========================================================================== */
+#aroll-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  background: #141416;
+}
+
+#aroll-camera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.aroll-frame {
+  position: relative;
+  width: var(--stage-w, 1920px);
+  height: var(--stage-h, 1080px);
+  overflow: hidden;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+}
+
+#aroll-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#aroll-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 15, 0.34);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#aroll-focus-box {
+  position: absolute;
+  border-radius: 12px;
+  border: 3px solid rgba(253, 224, 135, 0.92);
+  box-shadow: 0 0 0 9999px rgba(10, 11, 14, 0.46), 0 0 34px rgba(253, 224, 135, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#aroll-callout {
+  position: absolute;
+  left: 50%;
+  bottom: 136px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  background: rgba(20, 21, 25, 0.92);
+  border: 1.5px solid rgba(253, 224, 135, 0.55);
+  color: #fcf9f2;
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#aroll-speed-pill {
+  position: absolute;
+  top: 40px;
+  right: 56px;
+  z-index: 35;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(20, 21, 25, 0.86);
+  border: 1.5px solid rgba(253, 224, 135, 0.65);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 800;
+  color: #fde087;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Workflow C (talking-head-pro): Portrait Safe Zones & On-Camera Overlays
+   ========================================================================== */
+.sub-hl {
+  color: var(--accent-gold);
+  font-weight: 800;
+}
+
+#stage-root[data-tone="dark"] .sub-hl {
+  color: #fde087;
+}
+
+#stage-root[data-orientation="portrait"] #hud-chapter {
+  top: 96px;
+  left: 48px;
+  font-size: 22px;
+}
+
+#stage-root[data-orientation="portrait"] #hud-subtitle {
+  left: 56px;
+  right: 112px;
+  bottom: 350px;
+}
+
+#stage-root[data-orientation="portrait"] #hud-subtitle-text {
+  font-size: 42px;
+  padding: 10px 26px;
+  max-width: 900px;
+}
+
+.th-overlay-card {
+  position: absolute;
+  border-radius: 18px;
+  background: rgba(18, 19, 23, 0.88);
+  border: 1.5px solid rgba(253, 224, 135, 0.48);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  color: #f8f5ee;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+}
+
+.th-overlay-card.light {
+  background: rgba(252, 249, 242, 0.96);
+  border-color: rgba(148, 102, 30, 0.36);
+  color: var(--ink-primary);
+}
+
+.th-oc-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.th-oc-body {
+  padding: 20px 24px;
+}
+
+.th-oc-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fde087;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.th-overlay-card.light .th-oc-tag {
+  color: var(--accent-gold);
+}
+
+.th-oc-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.th-oc-sub {
+  margin-top: 6px;
+  font-size: 20px;
+  opacity: 0.8;
+  line-height: 1.45;
+}
+
+.th-keyword-badge {
+  position: absolute;
+  padding: 16px 32px;
+  border-radius: 16px;
+  background: rgba(18, 19, 23, 0.9);
+  border: 2px solid #fde087;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  color: #fde087;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: scale(0.88) translateY(16px);
+}
